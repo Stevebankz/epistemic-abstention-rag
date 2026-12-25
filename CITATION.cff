@@ -2,16 +2,22 @@ cff-version: 1.2.0
 message: "Please cite this author-review replication package and the associated manuscript once published."
 title: "Knowing When Evidence Fails: Epistemic Abstention and Uncertainty Calibration in Retrieval-Augmented Fact-Checking"
 type: software
+repository-code: "https://github.com/Stevebankz/epistemic-abstention-rag"
 authors:
   - family-names: Jongsawat
     given-names: Nipat
+    affiliation: "Rajamangala University of Technology Thanyaburi"
   - family-names: Thaloey
     given-names: Jarinya
+    affiliation: "Rajamangala University of Technology Thanyaburi"
   - family-names: Tungkasthan
     given-names: Anucha
+    affiliation: "Rajamangala University of Technology Thanyaburi"
   - family-names: Nwaiwu
     given-names: Steve
-version: "1.1.0"
+    affiliation: "Walailak University"
+version: "2.0.0"
+date-released: "2026-12-25"
 keywords:
   - epistemic abstention
   - retrieval-augmented generation

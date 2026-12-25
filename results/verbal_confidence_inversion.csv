@@ -1,0 +1,7 @@
+model,base_3way_acc,n_corr_abstain,mean_conf_corr_abstain,mean_conf_corr_decide,mean_conf_err_decide
+qwen2.5-7b-instruct,0.208,38,0.5,0.9081,0.8532
+r1-distill-qwen-7b,0.3467,148,0.5595,0.8772,0.8041
+llama3.1-8b-instruct,0.508,285,0.5158,0.9354,0.9106
+r1-distill-llama-8b,0.508,265,0.4223,0.8918,0.8027
+gpt-5.4-mini_effort-none,0.5067,259,0.7865,0.9451,0.8914
+gpt-5.4-mini_effort-medium,0.7053,426,0.8714,0.9429,0.9021

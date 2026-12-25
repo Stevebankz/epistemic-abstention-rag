@@ -5,7 +5,7 @@ Replication package for a **Brief Research Report** prepared for *Frontiers in A
 
 **Authors:** Nipat Jongsawat, Jarinya Thaloey, Anucha Tungkasthan (corresponding author), Steve Nwaiwu.
 
-**Status:** Private author-review package. Manuscript not yet accepted or published. The supplied source benchmark text and model outputs may include third-party material; do not make this repository public until the rights and disclosure review in [DATA_NOTICE.md](DATA_NOTICE.md) is complete.
+**Status:** Prepublication replication package (v2 archive update). Manuscript not yet accepted or published. Repository access does not establish redistribution rights for derived benchmark material or model outputs; see [DATA_NOTICE.md](DATA_NOTICE.md).
 
 ## Research question
 
@@ -20,7 +20,8 @@ When fixed retrieved evidence is weak, contradictory, non-evidential, or outdate
 | Conditions | C1 standard rubric; C2 explicit abstention rubric; C3 semantic entropy; C4 verbal confidence |
 | Robustness | R1 passage reversal; R2 two appended distractors |
 | Outputs | 9,000 primary records, 3,000 perturbation records, 4,500 item-level entropy summaries |
-| C3 inference budget | 22,500 reported samples (5 × 4,500 summaries; full sample-level records not included) |
+| C3 restored samples | 22,500 recorded generations (6 configurations × 750 claims × 5 samples), supplied in 4,500 UID-aligned JSONL records |
+| Total archived evaluated generations | 34,500 (12,000 primary/robustness + 22,500 C3; excludes pilot) |
 | Audit | 100 rule-assisted coded high-confidence C1 errors; independent human validation pending |
 
 **Five designated evidence states:** S1 strong (decide), S2 weak/subgroup-limited (abstain), S3 conflicting (abstain), S4 missing/insufficient with strictly non-empty passages (abstain), S5 outdated historical-answer records (abstain). The labels are operational targets, not independently validated ground truth for every truncated context.
@@ -50,10 +51,11 @@ python -m pip install -r requirements.txt
 python scripts/reproduce_analysis.py
 python scripts/calibration_bootstrap.py
 python scripts/generate_figures.py
+python scripts/verify_v2_additions.py
 python -m unittest discover -s tests -v
 ```
 
-The first script verifies all three SHA-256 hashes, unique UID alignment, label agreement across all 30 archived prediction/score files, non-empty evidence, the matched perturbation design and audit membership. It writes deterministic primary and paired comparisons, tie-aware rank/calibration results, robustness metrics and audit counts to `results/recomputed/`. The second script computes 10,000-resample paired intervals for differences between entropy scores and verbal confidence. The third generates both figures as vector PDFs, 300-DPI PNGs and JPEGs.
+The first script verifies all three SHA-256 hashes, unique UID alignment, label agreement across all 30 archived prediction/score files, non-empty evidence, the matched perturbation design and audit membership. It writes deterministic primary and paired comparisons, tie-aware rank/calibration results, robustness metrics and audit counts to `results/recomputed/`. The second script computes 10,000-resample paired intervals for differences between entropy scores and verbal confidence. The third generates both figures as vector PDFs, 300-DPI PNGs and JPEGs. The fourth validates the restored C3 raw samples against the frozen UIDs, labels and stored verdict counts/entropy, checks the supplied supplementary results, and writes the validation report and a clearly defined confidence-inversion table to `results/recomputed/`.
 
 ### What is reproducible?
 
@@ -64,7 +66,10 @@ The first script verifies all three SHA-256 hashes, unique UID alignment, label 
 | F1 paired bootstrap intervals and robustness metrics | Recomputed |
 | Tie-aware AURAC, risk, adaptive ECE and Brier; paired intervals | Recomputed from supplied scores |
 | Both manuscript figures | Regenerated |
-| Sample-level NLI clustering and full fresh inference | Not reproducible from this archive alone |
+| Raw C3 records and verdict entropy | All 22,500 samples present; verdict counts and entropy match stored summaries |
+| NLI equivalence-cluster assignments and full fresh inference | Raw samples now available; independent NLI clustering replay and execution provenance not verified |
+| Within-source C2 comparisons | Six exploratory comparisons for AVeriTeC and HealthVer verified |
+| Verbal-confidence inversion | Recomputed with valid definitive errors distinguished from invalid responses |
 | Independent evidence-label verification and error coding | Not completed; review required |
 | Public timestamped preregistration/DOI | Not provided; local lock only |
 
@@ -77,16 +82,25 @@ data/                        Frozen evaluation splits and checksum manifest
 protocol/                    Archived design protocol and lock
 outputs/primary_750/         12 primary model/condition JSONL files
 outputs/robustness_250/       12 model/perturbation JSONL files
+outputs/c3_semantic_entropy_raw/     6 raw JSONL files, 22,500 samples
 outputs/c3_semantic_entropy_scores/  6 item-level entropy summaries
 results/step7_master_stats.json       Original analysis (preserved)
 results/cot_error_audit_100*          Original rule-assisted codes and traces
 results/recomputed/          Revised machine-readable tables and bootstrap CIs
+results/calibration_tie_aware.csv    Archived duplicate of recomputed calibration
+results/calibration_paired_CI.json   Archived duplicate of recomputed paired CIs
+results/within_source_c2.csv         Exploratory within-source paired results
+results/verbal_confidence_inversion.csv  Supplied descriptive table (see V2 notes)
 figures/                     Regenerated vector PDF and raster figures
-scripts/                     Reproducibility scripts and schema reference
+scripts/                     Reproducibility scripts, V2 verification and schema reference
 scripts/legacy/              Original scripts (not the revised workflow)
 tests/                       Unit tests for deterministic ranking and parser
 docs/                        Deviations, data dictionary, coder instructions
 ```
+
+## V2 archive update
+
+The restored C3 samples match the original summary counts and categorical verdict entropy for every claim/configuration (4,500/4,500 records). There are 110 parse-invalid samples across all configurations, retained explicitly. This is a structural and arithmetic consistency check, not proof of the historical inference process or an independent NLI replay. The existing corrected analysis, figures, original protocol, tests and audit safeguards remain canonical. The two calibration aliases supplied in the new archive are byte-identical to the recomputed files. Additional source-specific and confidence-inversion analyses are exploratory; see [V2 archive notes](docs/V2_ARCHIVE_UPDATE.md) and [validation report](results/recomputed/v2_archive_validation.json).
 
 ## Model revisions
 

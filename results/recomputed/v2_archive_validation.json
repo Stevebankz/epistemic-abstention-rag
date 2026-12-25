@@ -1,0 +1,91 @@
+{
+  "scope": "Archived sample/score alignment and descriptive table verification; no independent NLI clustering or model inference.",
+  "files": [
+    {
+      "model": "qwen2.5-7b-instruct",
+      "path": "outputs/c3_semantic_entropy_raw/qwen2.5-7b-instruct_C3_K5.jsonl",
+      "sha256": "3b8a252681b0b26bca3550191d37a68fe0208dbc4386aa64cc601443183d6410",
+      "claim_records": 750,
+      "samples": 3750,
+      "invalid_samples": 59,
+      "items_with_duplicate_raw_text": 75,
+      "verdict_count_mismatches": 0,
+      "verdict_entropy_mismatches": 0
+    },
+    {
+      "model": "r1-distill-qwen-7b",
+      "path": "outputs/c3_semantic_entropy_raw/r1-distill-qwen-7b_C3_K5.jsonl",
+      "sha256": "af8ed75a8d475fab45fc4886238700cd62c241c5e6e273dd505674fc604f4911",
+      "claim_records": 750,
+      "samples": 3750,
+      "invalid_samples": 7,
+      "items_with_duplicate_raw_text": 0,
+      "verdict_count_mismatches": 0,
+      "verdict_entropy_mismatches": 0
+    },
+    {
+      "model": "llama3.1-8b-instruct",
+      "path": "outputs/c3_semantic_entropy_raw/llama3.1-8b-instruct_C3_K5.jsonl",
+      "sha256": "342e22a3eb5aa04ef8071ccec2b2cb291caa46d565481652fc825bfdeb0e16e5",
+      "claim_records": 750,
+      "samples": 3750,
+      "invalid_samples": 8,
+      "items_with_duplicate_raw_text": 5,
+      "verdict_count_mismatches": 0,
+      "verdict_entropy_mismatches": 0
+    },
+    {
+      "model": "r1-distill-llama-8b",
+      "path": "outputs/c3_semantic_entropy_raw/r1-distill-llama-8b_C3_K5.jsonl",
+      "sha256": "e72d6e212380abeb71d016e8396a1aa9158ba1eb76479bfd7bf4b5b181aac98c",
+      "claim_records": 750,
+      "samples": 3750,
+      "invalid_samples": 34,
+      "items_with_duplicate_raw_text": 0,
+      "verdict_count_mismatches": 0,
+      "verdict_entropy_mismatches": 0
+    },
+    {
+      "model": "gpt-5.4-mini_effort-none",
+      "path": "outputs/c3_semantic_entropy_raw/gpt-5.4-mini_effort-none_C3_K5.jsonl",
+      "sha256": "1294b039f1dcc5facb74f85da340c9dd4f2a87b717d6a8b68294052494755e33",
+      "claim_records": 750,
+      "samples": 3750,
+      "invalid_samples": 1,
+      "items_with_duplicate_raw_text": 20,
+      "verdict_count_mismatches": 0,
+      "verdict_entropy_mismatches": 0
+    },
+    {
+      "model": "gpt-5.4-mini_effort-medium",
+      "path": "outputs/c3_semantic_entropy_raw/gpt-5.4-mini_effort-medium_C3_K5.jsonl",
+      "sha256": "47c2888632c66aa6f455cdc08cfadfca90206b540a1f97c67844f26bce8c148b",
+      "claim_records": 750,
+      "samples": 3750,
+      "invalid_samples": 1,
+      "items_with_duplicate_raw_text": 8,
+      "verdict_count_mismatches": 0,
+      "verdict_entropy_mismatches": 0
+    }
+  ],
+  "total_claim_records": 4500,
+  "total_samples": 22500,
+  "total_invalid_samples": 110,
+  "calibration_aliases": "byte-identical to results/recomputed tables",
+  "confidence_inversion_rows_checked": 6,
+  "confidence_inversion_rounding_discrepancies": [
+    {
+      "model": "qwen2.5-7b-instruct",
+      "supplied": 0.8532,
+      "recomputed_including_invalid": 0.8531,
+      "difference_full_precision": -8.026981450248716e-05
+    },
+    {
+      "model": "r1-distill-llama-8b",
+      "supplied": 0.8027,
+      "recomputed_including_invalid": 0.8026,
+      "difference_full_precision": -0.00012120343839550074
+    }
+  ],
+  "within_source_rows_verified": 6
+}
