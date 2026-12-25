@@ -1,0 +1,68 @@
+{
+  "locked_utc": "2026-12-24T20:41:23.135443+00:00",
+  "study_title": "Knowing When Evidence Fails: Epistemic Abstention and Uncertainty Calibration of Reasoning and Standard LLMs in Domain-Specific Retrieval-Augmented Fact-Checking",
+  "target_journal": "Frontiers in Artificial Intelligence (Research Topic #88901)",
+  "seed": 20270604,
+  "frozen_dataset_splits": {
+    "pilot_50.jsonl": {
+      "n": 50,
+      "sha256": "f5ba905cd05c32ec893d51e703159cb54559d53b39c2318b998cb3879955daac"
+    },
+    "primary_750.jsonl": {
+      "n": 750,
+      "sha256": "63134e26d9edd720637ace88fc74eba5f4fab2cc21f527dcd86780fe0bd81d86"
+    },
+    "robustness_250.jsonl": {
+      "n": 250,
+      "sha256": "2704fe54dd8d18f02127ecba349f560f7272d7c1794ffa1cfbf5f1c4403c35e1"
+    }
+  },
+  "pinned_models": {
+    "pair_1_qwen7b": {
+      "standard": {
+        "repo": "Qwen/Qwen2.5-7B-Instruct",
+        "commit_sha": "a09a35458c702b33eeacc393d103063234e8bc28",
+        "precision": "bfloat16"
+      },
+      "reasoning": {
+        "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+        "commit_sha": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+        "precision": "bfloat16"
+      }
+    },
+    "pair_2_llama8b": {
+      "standard": {
+        "repo": "meta-llama/Llama-3.1-8B-Instruct",
+        "commit_sha": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "precision": "bfloat16"
+      },
+      "reasoning": {
+        "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+        "commit_sha": "6a6f4aa4197940add57724a7707d069478df56b1",
+        "precision": "bfloat16"
+      }
+    },
+    "pair_3_openai_same_backbone": {
+      "standard": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "reasoning_effort": "none"
+      },
+      "reasoning": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "reasoning_effort": "medium"
+      }
+    }
+  },
+  "decoding_protocol": {
+    "C1_C2_C4_R1_R2": {
+      "do_sample": false,
+      "max_new_tokens_standard": 256,
+      "max_new_tokens_reasoning": 2048
+    },
+    "C3_semantic_entropy": {
+      "K": 5,
+      "temperature": 0.7,
+      "nli_model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this author-review replication package and the associated manuscript once published."
+title: "Knowing When Evidence Fails: Epistemic Abstention and Uncertainty Calibration in Retrieval-Augmented Fact-Checking"
+type: software
+authors:
+  - family-names: Jongsawat
+    given-names: Nipat
+  - family-names: Thaloey
+    given-names: Jarinya
+  - family-names: Tungkasthan
+    given-names: Anucha
+  - family-names: Nwaiwu
+    given-names: Steve
+version: "1.1.0"
+keywords:
+  - epistemic abstention
+  - retrieval-augmented generation
+  - fact-checking
+  - uncertainty calibration
+  - selective prediction

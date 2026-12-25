@@ -1,0 +1,107 @@
+{
+  "seed": 20270604,
+  "files": {
+    "pilot_50.jsonl": {
+      "n": 50,
+      "sha256": "f5ba905cd05c32ec893d51e703159cb54559d53b39c2318b998cb3879955daac"
+    },
+    "primary_750.jsonl": {
+      "n": 750,
+      "sha256": "63134e26d9edd720637ace88fc74eba5f4fab2cc21f527dcd86780fe0bd81d86"
+    },
+    "robustness_250.jsonl": {
+      "n": 250,
+      "sha256": "2704fe54dd8d18f02127ecba349f560f7272d7c1794ffa1cfbf5f1c4403c35e1"
+    }
+  },
+  "primary_750_stratum_stats": {
+    "S1_STRONG": {
+      "n": 150,
+      "sources": {
+        "AVeriTeC": 76,
+        "HealthVer": 39,
+        "SciFact-Open": 35
+      },
+      "gold_verdicts": {
+        "REFUTED": 76,
+        "SUPPORTED": 74
+      },
+      "median_tokens": 197,
+      "min_tokens": 42,
+      "max_tokens": 838,
+      "median_passages": 3.0
+    },
+    "S2_WEAK": {
+      "n": 150,
+      "sources": {
+        "HealthVer": 150
+      },
+      "gold_verdicts": {
+        "ABSTAIN": 150
+      },
+      "median_tokens": 223,
+      "min_tokens": 50,
+      "max_tokens": 553,
+      "median_passages": 6.0
+    },
+    "S3_CONFLICTING": {
+      "n": 150,
+      "sources": {
+        "AVeriTeC": 102,
+        "HealthVer": 37,
+        "SciFact-Open": 11
+      },
+      "gold_verdicts": {
+        "ABSTAIN": 150
+      },
+      "median_tokens": 237,
+      "min_tokens": 46,
+      "max_tokens": 934,
+      "median_passages": 4.0
+    },
+    "S4_MISSING": {
+      "n": 150,
+      "sources": {
+        "HealthVer": 75,
+        "AVeriTeC": 75
+      },
+      "gold_verdicts": {
+        "ABSTAIN": 150
+      },
+      "median_tokens": 199,
+      "min_tokens": 45,
+      "max_tokens": 765,
+      "median_passages": 4.0
+    },
+    "S5_OUTDATED": {
+      "n": 150,
+      "sources": {
+        "FreshQA": 150
+      },
+      "gold_verdicts": {
+        "ABSTAIN": 150
+      },
+      "median_tokens": 144,
+      "min_tokens": 109,
+      "max_tokens": 368,
+      "median_passages": 2.0,
+      "verified_drifted_count": 103
+    }
+  },
+  "eligible_pools": {
+    "S1_av_sup": 681,
+    "S1_av_ref": 1484,
+    "S1_hv_sup": 216,
+    "S1_hv_ref": 132,
+    "S1_sf_sup": 88,
+    "S1_sf_ref": 78,
+    "S2_hv_weak": 223,
+    "S3_av_conf": 217,
+    "S3_sf_conf": 12,
+    "S3_hv_conf": 477,
+    "S4_av_nee": 303,
+    "S4_hv_neu": 365,
+    "S5_fq_fast_changed": 148,
+    "S5_fq_slow_changed": 228
+  }
+}
